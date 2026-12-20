@@ -22,6 +22,7 @@ func update_camera_rotation(input: Vector2) :
 	var _camera_rotation = Vector3(_rotation.x, 0, 0)
 	
 	transform.basis = Basis.from_euler(_camera_rotation)
+	player_controller.update_rotation(_player_rotation)
 	
 	rotation.z = 0
 #func update_camera_height(delta: float, direction: int) :

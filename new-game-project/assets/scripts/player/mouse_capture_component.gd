@@ -29,4 +29,4 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	_mouse_input = Vector2.ZERO
-	Input.mouse_mode = current_mouse_mode
+	#Input.mouse_mode = current_mouse_mode
