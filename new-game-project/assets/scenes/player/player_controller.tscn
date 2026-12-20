@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bdqh1nc24a047"]
+
+[ext_resource type="Script" uid="uid://cfs1x30qd1nda" path="res://assets/scenes/player/camera_controller.gd" id="1_357uw"]
+[ext_resource type="Script" uid="uid://dvhr2dx1jh2mf" path="res://assets/scripts/player/mouse_capture_component.gd" id="1_lvefo"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o62f7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o62f7"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1877534464]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1593065213]
+mesh = SubResource("CapsuleMesh_o62f7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=107749928]
+shape = SubResource("CapsuleShape3D_o62f7")
+
+[node name="CameraController" type="Node3D" parent="." unique_id=1718995169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7842103, 0)
+script = ExtResource("1_357uw")
+
+[node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=383446439]
+
+[node name="Components" type="Node" parent="." unique_id=935954906]
+
+[node name="MouseCapture" type="Node" parent="Components" unique_id=524240869]
+script = ExtResource("1_lvefo")
+debug = true

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ppoc35jqehrh"]
+
+[ext_resource type="PackedScene" uid="uid://8e4jtfuvdkjk" path="res://assets/scenes/system/world_environment.tscn" id="1_qxj2n"]
+[ext_resource type="PackedScene" uid="uid://bdqh1nc24a047" path="res://assets/scenes/player/player_controller.tscn" id="2_140w4"]
+
+[node name="Node3D" type="Node3D" unique_id=1029698852]
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1226191105]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Geometry" unique_id=1909430641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.892, 0)
+size = Vector3(21.625061, 1, 18.04663)
+
+[node name="WorldEnvironment" parent="." unique_id=1882759230 instance=ExtResource("1_qxj2n")]
+
+[node name="Player" parent="." unique_id=1877534464 instance=ExtResource("2_140w4")]
