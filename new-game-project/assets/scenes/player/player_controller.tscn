@@ -17,11 +17,11 @@ mesh = SubResource("CapsuleMesh_o62f7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=107749928]
 shape = SubResource("CapsuleShape3D_o62f7")
 
-[node name="CameraController" type="Node3D" parent="." unique_id=1718995169 node_paths=PackedStringArray("player_controller", "conponent_mouse_capture")]
+[node name="CameraController" type="Node3D" parent="." unique_id=1718995169 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7842103, 0)
 script = ExtResource("1_357uw")
 player_controller = NodePath("..")
-conponent_mouse_capture = NodePath("../Components/MouseCapture")
+component_mouse_capture = NodePath("../Components/MouseCapture")
 
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=383446439]
 

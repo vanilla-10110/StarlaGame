@@ -3,7 +3,7 @@ class_name CameraController extends Node3D
 
 @export_category("References")
 @export var player_controller : PlayerController
-@export var conponent_mouse_capture : MouseCaptureComponent
+@export var component_mouse_capture : MouseCaptureComponent
 
 @export_category("Camera Settings")
 @export_group("Camera Tilt")
@@ -14,9 +14,11 @@ var _rotation : Vector3
 
 
 func update_camera_rotation(input: Vector2) :
-	rotation.x += input.y
-	rotation.x += input.x
-	rotation.x = clamp(_rotation.x, deg_to_rad(tilt_lower_limit), deg_to_rad(tilt_upper_limit))
+
+	_rotation.x += input.y
+	_rotation.y += input.x
+
+	_rotation.x = clamp(_rotation.x, deg_to_rad(tilt_lower_limit), deg_to_rad(tilt_upper_limit))
 	
 	var _player_rotation = Vector3(0, _rotation.y, 0)
 	var _camera_rotation = Vector3(_rotation.x, 0, 0)
@@ -29,3 +31,8 @@ func update_camera_rotation(input: Vector2) :
 	#if position.y >= crouch_offset and position.y <= DEFAULT_HEIGHT :
 		#position.y = clampf(position.y + (crouch_speed * direction) * delta, crouch_offset, DEFAULT_HEIGHT)
 	#pass
+	
+@warning_ignore("unused_parameter")
+func _process(delta: float) -> void:
+	update_camera_rotation(component_mouse_capture._mouse_input)
+	
